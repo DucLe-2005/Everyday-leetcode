@@ -1,26 +1,45 @@
+
+import heapq
+
+
 class Solution:
-    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:
-        # time: O(V + ElogE)
-        # space: O(V + E)
-        graph = [[] for _ in range(n + 1)]
+    def networkDelayTime(self, times: list[list[int]],
+                         n: int, k: int) -> int:
+        adj = [[] for _ in range(n + 1)]
+
         for u, v, w in times:
-            graph[u].append([v, w])
-        
+            adj[u].append((v, w))
+
+        for neighbors in adj:
+            neighbors.sort()
+
         dist = [float("inf")] * (n + 1)
+        settled = [False] * (n + 1)
+
         dist[k] = 0
-        heap = [(0, k)]
+        pq = [(0, k)]
 
-        while heap:
-            curr_dist, node = heapq.heappop(heap)
+        while pq:
+            du, u = heapq.heappop(pq)
 
-            if curr_dist > dist[node]:
+            if settled[u]:
                 continue
-            
-            for nei, distance in graph[node]:
-                new_distance = curr_dist + distance
 
-                if new_distance < dist[nei]:
-                    dist[nei] = new_distance
-                    heapq.heappush(heap, (new_distance, nei))
-        
-        return max(dist[1:]) if float("inf") not in dist[1:] else -1
+            settled[u] = True
+
+            for v, w in adj[u]:
+                if settled[v]:
+                    continue
+
+                candidate = du + w
+
+                if candidate < dist[v]:
+                    dist[v] = candidate
+                    heapq.heappush(pq, (candidate, v))
+
+        result = max(dist[1:])
+
+        if result == float("inf"):
+            return -1
+
+        return result
