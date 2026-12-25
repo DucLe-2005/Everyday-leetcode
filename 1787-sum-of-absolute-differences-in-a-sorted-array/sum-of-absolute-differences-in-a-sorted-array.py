@@ -1,5 +1,7 @@
 class Solution:
     def getSumAbsoluteDifferences(self, nums: List[int]) -> List[int]:
+        # time: O(n)
+        # space: O(n)
         n = len(nums)
         prefix = [0] * n
         for i in range(n):
