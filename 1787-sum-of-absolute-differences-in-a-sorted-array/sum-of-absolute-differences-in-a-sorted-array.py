@@ -11,7 +11,6 @@ class Solution:
         for i in range(n):
             first_half = nums[i] * (i + 1) - prefix[i]
             second_half = prefix[-1] - prefix[i] - nums[i] * (n - 1 - i)
-            print(f"{i}: first: {first_half}, second: {second_half}")
             res[i] = first_half + second_half
         
         return res
